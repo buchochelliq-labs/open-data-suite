@@ -44,5 +44,6 @@ To write one, use the `adr` skill (`.claude/skills/adr`) or copy
 | [0033](0033-producing-code-references.md) | Scoped producing-code references | Proposed | #462 |
 | [0034](0034-local-immutable-code-retrieval.md) | Read-only immutable producing-code retrieval | Proposed | #462 |
 | [0035](0035-publish-crates-to-crates-io.md) | Publish the crates to crates.io at the product version | Proposed | |
+| [0036](0036-ci-verdict.md) | `ods ci verdict`: one answer on whether a change is safe to merge | Proposed | #506 |
 
 ADR-0007 (the clean-room and licensing policy, #10) is planned and not written yet; until it is, the rule is `AGENTS.md` rule 8, and `deny.toml` checks dependency licences. Each ADR's status line notes what of its decision isn't built yet.
