@@ -1,0 +1,30 @@
+name: advisories
+
+# Checks `Cargo.lock` weekly against the RustSec advisories and for yanked versions
+# (#508). CI's `deny` job runs only on a pull request or a push, so without this an
+# advisory published in a quiet month goes unseen until someone's next change fails on
+# it. Licences, bans and sources change only with the code, so CI alone checks those.
+on:
+  schedule:
+    - cron: "23 4 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/advisories.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: advisories-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  advisories:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          command: check advisories
