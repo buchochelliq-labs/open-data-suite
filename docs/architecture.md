@@ -78,7 +78,8 @@ sequenceDiagram
 | Time | `jiff` (UTC only) |
 | Errors | `thiserror` in libraries, `anyhow` only in binaries |
 
-Dependencies must have permissive licences; `cargo deny` checks this in CI.
+Dependencies must have permissive licences and no open security advisory; `cargo deny`
+checks both in CI, and the advisories again every week.
 
 ## Determinism
 
