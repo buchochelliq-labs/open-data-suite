@@ -4,7 +4,8 @@ A Rust-first, provider-neutral control plane for analytics engineering. It start
 and Databricks, and every decision it makes can be explained.
 
 > **Status:** very experimental, pre-alpha. The latest release,
-> [v0.1.3](https://github.com/buchochelliq-labs/open-data-suite/releases/tag/v0.1.3),
+> [v0.1.4](https://github.com/buchochelliq-labs/open-data-suite/releases/tag/v0.1.4),
+> updates dependencies with security advisories, among them the bundled SQLite. v0.1.3
 > draws failures as diagnostics and run progress live on a terminal, signs in to
 > Databricks (`ods doctor --connect`), and publishes the crates to crates.io. v0.1.1 completed
 > the `ods serve` dashboard: every screen of its design, configurable health
