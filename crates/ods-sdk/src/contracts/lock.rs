@@ -90,7 +90,7 @@ impl LeaseTtl {
     /// The shortest lease: one second, the coarsest precision a lock store may have.
     pub const MIN: Duration = Duration::from_secs(1);
     /// The longest lease: one day. Longer runs renew.
-    pub const MAX: Duration = Duration::from_secs(24 * 60 * 60);
+    pub const MAX: Duration = Duration::from_hours(24);
 
     /// Validates a TTL.
     ///

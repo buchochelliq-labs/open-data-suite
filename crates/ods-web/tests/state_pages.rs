@@ -1489,7 +1489,7 @@ mod journals {
 
     #[test]
     fn a_run_whose_journal_went_quiet_is_unknown_not_running() {
-        let (dashboard, _) = dashboard(Duration::from_secs(60 * 60));
+        let (dashboard, _) = dashboard(Duration::from_hours(1));
         let view = dashboard.runs_view(true, now(), &RunFilter::default(), &BTreeMap::new());
         let row = view.runs.iter().find(|r| r.run_id == RUN_5).unwrap();
         assert_eq!(row.outcome, RunOutcome::Unknown);

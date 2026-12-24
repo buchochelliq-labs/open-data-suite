@@ -134,7 +134,7 @@ fn block_on<F: std::future::Future>(future: F) -> F::Output {
 }
 
 fn epoch() -> SystemTime {
-    SystemTime::UNIX_EPOCH + Duration::from_secs(1_800_000_000)
+    SystemTime::UNIX_EPOCH + Duration::new(1_800_000_000, 0)
 }
 
 #[test]

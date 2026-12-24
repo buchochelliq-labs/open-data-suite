@@ -2058,6 +2058,28 @@ select = { tags = ["pii"] }
     }
 
     #[test]
+    fn a_timeout_is_written_as_people_write_durations() {
+        for (text, millis) in [
+            ("30s", 30_000),
+            ("2m", 120_000),
+            ("1h", 3_600_000),
+            ("500ms", 500),
+            ("1m 30s", 90_000),
+            ("1m30s", 90_000),
+            ("2 minutes", 120_000),
+        ] {
+            assert_eq!(
+                crate::parse_timeout(text),
+                Ok(std::time::Duration::from_millis(millis)),
+                "{text}"
+            );
+        }
+        for text in ["", "60", "soon", "-5s", "5s ago", "PT30S", "0s", "61m"] {
+            assert!(crate::parse_timeout(text).is_err(), "{text}");
+        }
+    }
+
+    #[test]
     fn a_misdeclared_script_is_a_configuration_error() {
         let err = |toml: &str| {
             HealthSettings::from_config(&toml::from_str(toml).unwrap())

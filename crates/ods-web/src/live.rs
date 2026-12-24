@@ -1132,7 +1132,7 @@ mod tests {
             .write(true)
             .open(&path)
             .unwrap()
-            .set_modified(SystemTime::now() + Duration::from_secs(86_400))
+            .set_modified(SystemTime::now() + Duration::from_hours(24))
             .unwrap();
         let mut tail = Tail::new(path, "r", 0);
         let quiet = Duration::from_millis(80);

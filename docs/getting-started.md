@@ -15,7 +15,7 @@ ods version
 ```
 
 Homebrew (`brew install buchochelliq-labs/tap/ods`), cargo-binstall and direct
-downloads with checksums are on the [Install](install.md) page. To build from source instead, use Rust 1.90 or newer
+downloads with checksums are on the [Install](install.md) page. To build from source instead, use Rust 1.94 or newer
 ([rustup.rs](https://rustup.rs)):
 
 ```sh

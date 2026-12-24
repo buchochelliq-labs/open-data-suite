@@ -24,7 +24,7 @@ pub const KEEP: usize = 50;
 
 /// A journal changed this recently may belong to a run that is still going: it is
 /// never pruned, and a reader doesn't call a run in it stopped.
-pub const RECENT: Duration = Duration::from_secs(10 * 60);
+pub const RECENT: Duration = Duration::from_mins(10);
 
 /// The directory of the journals beside `state_db`: `<state-db>.runs`.
 pub fn dir_for(state_db: &Path) -> PathBuf {

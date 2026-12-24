@@ -12,6 +12,7 @@ use std::path::Path;
 use std::sync::Arc;
 use std::time::Duration;
 
+use jiff::fmt::friendly::SpanParser;
 use ods_config::DeclaredCheckConfig;
 use serde::Serialize;
 use sha2::{Digest as _, Sha256};
@@ -24,8 +25,23 @@ use crate::{
 /// How long a script may take unless its `timeout` says otherwise.
 pub const SCRIPT_TIMEOUT: Duration = Duration::from_secs(60);
 
-/// The longest `timeout` a script may have.
-const LONGEST: Duration = Duration::from_secs(60 * 60);
+/// The longest `timeout` a script or plugin may have.
+const LONGEST: Duration = Duration::from_hours(1);
+
+/// Reads a configured `timeout`, as people write durations: `"30s"`, `"2m"`, `"1m 30s"`.
+///
+/// # Errors
+/// What is wrong with `text`, quoting it: it isn't a duration, or it isn't more than 0
+/// and at most an hour. The caller names the setting.
+pub fn parse_timeout(text: &str) -> Result<Duration, String> {
+    let timeout = SpanParser::new()
+        .parse_unsigned_duration(text)
+        .map_err(|e| format!("`{text}` isn't a duration ({e}), e.g. \"30s\" or \"2m\""))?;
+    if timeout.is_zero() || timeout > LONGEST {
+        return Err(format!("`{text}` must be more than 0 and at most 1h"));
+    }
+    Ok(timeout)
+}
 
 /// What a host needs to run a script, and what a trust entry pins for it.
 #[derive(Debug, Clone, PartialEq)]
@@ -148,17 +164,7 @@ impl Script {
         let timeout = match config.timeout.as_deref() {
             None => SCRIPT_TIMEOUT,
             Some(text) => {
-                let timeout = humantime::parse_duration(text).map_err(|e| {
-                    HealthConfigError(format!(
-                        "{at}.timeout: `{text}` isn't a duration ({e}), e.g. \"30s\" or \"2m\""
-                    ))
-                })?;
-                if timeout.is_zero() || timeout > LONGEST {
-                    return Err(HealthConfigError(format!(
-                        "{at}.timeout: `{text}` must be more than 0 and at most 1h"
-                    )));
-                }
-                timeout
+                parse_timeout(text).map_err(|e| HealthConfigError(format!("{at}.timeout: {e}")))?
             }
         };
         let params = match &config.params {

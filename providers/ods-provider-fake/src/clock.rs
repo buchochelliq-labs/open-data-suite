@@ -12,7 +12,7 @@ impl FakeClock {
     /// deterministic.
     pub fn new() -> Self {
         Self(Arc::new(Mutex::new(
-            SystemTime::UNIX_EPOCH + Duration::from_secs(1_767_225_600),
+            SystemTime::UNIX_EPOCH + Duration::new(1_767_225_600, 0),
         )))
     }
 
