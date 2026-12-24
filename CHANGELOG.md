@@ -12,6 +12,12 @@ migrate the state store. Every break is listed under **Breaking**, with what to 
 
 ## [Unreleased]
 
+### Security
+
+- Updated dependencies with published advisories: `serde_json` 1.0.157
+  (RUSTSEC-2026-0649, -0650, -0659), `url` 2.5.9 (RUSTSEC-2026-0592) and `parquet`
+  60.2.0 (RUSTSEC-2026-0595).
+
 ## [0.1.3] - 2026-11-04
 
 The first M2 release: failures are drawn as diagnostics and run progress live on a
