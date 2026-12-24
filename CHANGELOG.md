@@ -12,19 +12,27 @@ migrate the state store. Every break is listed under **Breaking**, with what to 
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-24
+
+A security release: it updates the dependencies with published advisories, among them
+the SQLite that `ods` bundles. Nothing here breaks a script, and the state store isn't
+migrated.
+
 ### Changed
 
 - Building ODS from source, or using its crates, needs Rust 1.94 or newer (was 1.90),
-  which `sqlx` 0.9 requires. The released binaries are unaffected.
+  which `sqlx` 0.9 requires. The released binaries are unaffected (#509, #508).
 
 ### Security
 
-- The state store bundles a SQLite fixed for CVE-2026-119375 (RUSTSEC-2026-0459).
+- The state store bundles a SQLite fixed for CVE-2026-119375 (RUSTSEC-2026-0459): opening
+  a crafted database and `-wal` file could return stale process memory (#509, #508).
 - `timeout` settings are read with `jiff` in place of `humantime`, which is no longer
-  maintained (RUSTSEC-2026-0542). The documented forms (`30s`, `2m`, `1h`) are unchanged.
+  maintained (RUSTSEC-2026-0542). The documented forms (`30s`, `2m`, `1h`) are unchanged
+  (#509, #508).
 - Updated dependencies with published advisories: `serde_json` 1.0.157
   (RUSTSEC-2026-0649, -0650, -0659), `url` 2.5.9 (RUSTSEC-2026-0592) and `parquet`
-  60.2.0 (RUSTSEC-2026-0595).
+  60.2.0 (RUSTSEC-2026-0595) (#509, #508).
 
 ## [0.1.3] - 2026-11-04
 
