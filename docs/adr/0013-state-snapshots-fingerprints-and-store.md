@@ -38,6 +38,8 @@ The design follows the State strategy research (`docs/research/ods-state-strateg
   - The same crate serves the PostgreSQL store (#27).
   - Licence: MIT/Apache-2.0. It is actively maintained.
   - It bundles SQLite, so there is no system library to install.
+  - `sqlx` 0.8 holds SQLite at a version affected by RUSTSEC-2026-0459, so ODS moved to
+    0.9 in December 2026. That raised the MSRV from 1.90 to 1.94.
   - Exit: the store sits behind `StateStore`, so moving to `rusqlite` only touches
     `ods-store-sqlite`.
 - *`rusqlite`.* Synchronous and lighter, but a second database library once
