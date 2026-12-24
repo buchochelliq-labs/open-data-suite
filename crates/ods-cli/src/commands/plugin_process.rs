@@ -55,9 +55,6 @@ pub(crate) fn without_processes<T>(f: impl FnOnce() -> T) -> T {
 /// How long one call to a plugin may take unless its `timeout` says otherwise.
 pub(super) const PLUGIN_TIMEOUT: Duration = Duration::from_secs(60);
 
-/// The longest `timeout` a plugin may have.
-const LONGEST: Duration = Duration::from_secs(60 * 60);
-
 /// A `[plugins.<name>]`, as configured.
 #[derive(Debug, Clone)]
 pub(super) struct Declared {
@@ -122,19 +119,8 @@ pub(super) fn declared(config: &Loaded) -> Result<Vec<Declared>, CliError> {
             }
             let timeout = match plugin.timeout.as_deref() {
                 None => PLUGIN_TIMEOUT,
-                Some(text) => {
-                    let timeout = humantime::parse_duration(text).map_err(|e| {
-                        config_error(format!(
-                            "{at}.timeout: `{text}` isn't a duration ({e}), e.g. \"30s\" or \"2m\""
-                        ))
-                    })?;
-                    if timeout.is_zero() || timeout > LONGEST {
-                        return Err(config_error(format!(
-                            "{at}.timeout: `{text}` must be more than 0 and at most 1h"
-                        )));
-                    }
-                    timeout
-                }
+                Some(text) => ods_health::parse_timeout(text)
+                    .map_err(|e| config_error(format!("{at}.timeout: {e}")))?,
             };
             // What runs: its command and the files it names. Its timeout changes only
             // how long it may take, so, as for scripts, changing it needs no trust.

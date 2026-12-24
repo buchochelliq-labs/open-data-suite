@@ -68,7 +68,7 @@ sequenceDiagram
 
 | Concern | Choice |
 |---|---|
-| Language | Rust, stable, MSRV 1.90 |
+| Language | Rust, stable, MSRV 1.94 |
 | CLI | `clap`; styled output with `rs-rich` 0.0.9, only in `ods-cli` ([ADR-0003](adr/0003-cli-presentation-boundary.md)) |
 | Serialization | `serde`; persisted formats carry a `schema_version` |
 | SQL parsing | `sqlparser-rs` |

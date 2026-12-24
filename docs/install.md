@@ -136,7 +136,7 @@ gh attestation verify ods-v0.1.3-x86_64-unknown-linux-musl.tar.gz \
 
 ## From source
 
-With Rust 1.90 or newer ([rustup.rs](https://rustup.rs)):
+With Rust 1.94 or newer ([rustup.rs](https://rustup.rs)):
 
 ```sh
 cargo install --locked ods-cli
